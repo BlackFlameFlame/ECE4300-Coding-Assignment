@@ -28,24 +28,24 @@ Both implementations use a 10 ns clock period and are verified through Vivado Be
 
 | File | Description |
 |---|---|
-| [`mips_pipeline.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline.v) | Connects the original five-stage MIPS pipeline. |
-| [`mips_pipeline_tb.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_tb.v) | Tests the original MIPS processor. |
-| [`fetch.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/fetch.v) | Implements Instruction Fetch. |
-| [`decode.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/decode.v) | Implements Instruction Decode. |
-| [`execute.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/execute.v) | Implements arithmetic, logical operations, and branch calculations. |
-| [`mem_stage.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mem_stage.v) | Connects Memory Access and Write-Back. |
-| [`control.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/control.v) | Generates instruction control signals. |
-| [`regfile.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/regfile.v) | Implements the 32-register file. |
-| [`idExLatch.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/idExLatch.v) | Stores decoded instruction data and control signals. |
-| [`ex_mem.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/ex_mem.v) | Stores Execute-stage outputs. |
-| [`mem_wb.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mem_wb.v) | Stores Memory-stage outputs. |
-| [`instrMem.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/instrMem.v) | Loads instructions from instruction memory. |
-| [`data_memory.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/data_memory.v) | Reads and writes data memory. |
-| [`instr.mem`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/instr.mem) | Stores the instruction sequence. |
-| [`data.mem`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/data.mem) | Stores initial data memory values. |
-| [`forwarding.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/forwarding.v) | Detects register dependencies and generates forwarding control signals. |
-| [`mips_pipeline_forwarding.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_forwarding.v) | Integrates the Forwarding Unit and operand multiplexers. |
-| [`mips_pipeline_forwarding_tb.v`](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_forwarding_tb.v) | Tests the forwarding-enabled MIPS pipeline. |
+| [mips_pipeline.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline.v) | Connects the original five-stage MIPS pipeline. |
+| [mips_pipeline_tb.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_tb.v) | Tests the original MIPS processor. |
+| [fetch.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/fetch.v) | Implements Instruction Fetch. |
+| [decode.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/decode.v) | Implements Instruction Decode. |
+| [execute.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/execute.v) | Implements arithmetic, logical operations, and branch calculations. |
+| [mem_stage.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mem_stage.v) | Connects Memory Access and Write-Back. |
+| [control.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/control.v) | Generates instruction control signals. |
+| [regfile.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/regfile.v) | Implements the 32-register file. |
+| [idExLatch.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/idExLatch.v) | Stores decoded instruction data and control signals. |
+| [ex_mem.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/ex_mem.v) | Stores Execute-stage outputs. |
+| [mem_wb.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mem_wb.v) | Stores Memory-stage outputs. |
+| [instrMem.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/instrMem.v) | Loads instructions from instruction memory. |
+| [data_memory.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/data_memory.v) | Reads and writes data memory. |
+| [instr.mem](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/instr.mem) | Stores the instruction sequence. |
+| [data.mem](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/data.mem) | Stores initial data memory values. |
+| [forwarding.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/forwarding.v) | Detects register dependencies and generates forwarding control signals. |
+| [mips_pipeline_forwarding.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_forwarding.v) | Integrates the Forwarding Unit and operand multiplexers. |
+| [mips_pipeline_forwarding_tb.v](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_forwarding_tb.v) | Tests the forwarding-enabled MIPS pipeline. |
 
 ### Implementation Notes
 
