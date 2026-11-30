@@ -35,6 +35,7 @@ module decode(
     output [31:0] id_ex_readdat1,
     output [31:0] id_ex_readdat2,
     output [31:0] id_ex_sign_ext,
+    output [4:0] id_ex_instr_bits_25_21,
     output [4:0] id_ex_instr_bits_20_16,
     output [4:0] id_ex_instr_bits_15_11
     );
@@ -80,6 +81,7 @@ module decode(
         .readdat1(readdat1_internal),
         .readdat2(readdat2_internal),
         .sign_ext(sign_ext_internal),
+        .instr_bits_25_21(if_id_instr[25:21]),
         .instr_bits_20_16(if_id_instr[20:16]),
         .instr_bits_15_11(if_id_instr[15:11]),
         
@@ -90,6 +92,7 @@ module decode(
         .readdat1_out(id_ex_readdat1),
         .readdat2_out(id_ex_readdat2),
         .sign_ext_out(id_ex_sign_ext),
+        .instr_bits_25_21_out(id_ex_instr_bits_25_21),
         .instr_bits_20_16_out(id_ex_instr_bits_20_16),
         .instr_bits_15_11_out(id_ex_instr_bits_15_11)
         );        
