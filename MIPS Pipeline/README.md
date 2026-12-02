@@ -77,5 +77,5 @@ The forwarding simulation additionally monitored `ForwardA`, `ForwardB`, and the
 ![Mips Pipeline](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/images/mips_pipeline_waveform.png)
 The MIPS Pipeline testbench source is available [*here*](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_tb.v)
 
-![Mips Pipeline Forwarding](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/images/mips_pipeline_forwarding.png)
+![Mips Pipeline Forwarding]()
 The MIPS Pipeline testbench source is available [*here*](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_forwarding_tb.v)
