@@ -74,7 +74,7 @@ The original simulation verified instruction execution, pipeline control signals
 The forwarding simulation additionally monitored `ForwardA`, `ForwardB`, and the forwarded register operands to confirm that dependencies were detected and the forwarding paths were selected.
 
 ### Testbench and Waveform
-![Mips Pipeline](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/images/mips_pipeline_waveform.png)
+![Mips Pipeline](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/images/mips_pipeline_waveform.png) (https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/images/mips_pipeline_0-140ns.png)
 The MIPS Pipeline testbench source is available [*here*](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/MIPS%20Pipeline/mips_pipeline_tb.v)
 
 ![Mips Pipeline Forwarding](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/4248a257e10dfaf3f6e27a8882ac4237f1d23781/MIPS%20Pipeline/images/mips_pipeline_forwording_2.png)
