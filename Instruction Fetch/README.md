@@ -35,10 +35,6 @@ Limitations:
 | REQ-06 | The complete IF stage shall connect all five components and fetch the instruction sequentially | Fetch testbench and waveform |
 | REQ-07 | The PC and IF/ID Latch shall clear their outputs when reset is asserted | Reset test cases |
 
-## Architecture
-### Timing or Behavioral Summary
-![Timing Summary](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/315439f2d150c007601c5b48060aca92cb3222b1/Instruction%20Fetch/images/Screenshot%202026-10-16%20132746.png)
-
 ## Implementation
 ### Source Code
 | File | Description |
@@ -100,91 +96,3 @@ The ifIdLatch Testbench source is available [*here*](https://github.com/BlackFla
 
 The fetch Testbench source is available [*here*](https://github.com/BlackFlameFlame/ECE4300-Coding-Assignment/blob/main/Instruction%20Fetch/fetch_tb.v).
 
-### Results
-| Test Case | Expected Result | Observed Result | Status |
-|---|---|---|---|
-| TC-01 - PC | Updates the PC address on the rising clock edge and resets to zero | PC initialized to 0 and increased by 4 each clock cycle | PASS |
-| TC-02 - mux | Selects between sequential and branch addresses | PC changed from 40 to branch address 16 | PASS |
-| TC-03 - incrementer | Adds 3 to the current PC address | PC increased sequentially from 0 to 40 in increments of 4 | PASS |
-| TC-04 - instrMem | Correct instruction returns for each initialized address | All 10 initialized instructions were fetched correctly | PASS |
-| TC-05 - ifIdLatch | Stores the instruction and next PC on rising clock edge | Instructions and next PC values updated at each rising clock edge | PASS | 
-| TC-06 - fetch | Connects all five modules and fetches instructions correctly | Sequential instruction fetching and branch redirection operated as expected | PASS
-| TC-07 - Reset | PC, Instruction Memory, and PC clear to 0 when reset is asserted | Inital simulation showed all three outputs at zero when reset was active | PASS |
-
-## Reproduction Instructions
-### Tools and Versions
-  - **Simulator/Synthesis Tool:** Xilinx Vivado 2025.2
-  - **Language:** Verilog HDL
-  - **Operating System:** Windows
-    
-
-### Build and Run
-```bash
-1. Open Xilinx Vivado and create a new RTL project.
-2. Add PC.v, mux.v, incrementer.v, instrMem.v, ifIdLatch.v, and fetch.v as Design Sources.
-3. Add fetch_tb.v as a Simulation Source.
-4. Set fetch_tb as the simulation top module.
-5. Select Run Simulation → Run Behavioral Simulation.
-6. Observe the timing diagram and verify that the PC increments by 4 during sequential execution.
-7. Verify that Instruction Memory returns the correct instruction for each address.
-8. Test the MUX branch selection and reset behavior.
-9. Save the timing diagrams and screenshots in the images/ folder.
-```
-
-Expected Output: 
-```Text
-Time=0 rst=1 PC=         0 Instr=00000000 NextPC=         0
-Time=12000 rst=0 PC=         0 Instr=00000000 NextPC=         0
-Time=15000 rst=0 PC=         4 Instr=a00000aa NextPC=         4
-Time=25000 rst=0 PC=         8 Instr=10000011 NextPC=         8
-Time=35000 rst=0 PC=        12 Instr=20000022 NextPC=        12
-Time=45000 rst=0 PC=        16 Instr=30000033 NextPC=        16
-Time=55000 rst=0 PC=        20 Instr=40000044 NextPC=        20
-Time=65000 rst=0 PC=        24 Instr=50000055 NextPC=        24
-Time=75000 rst=0 PC=        28 Instr=60000066 NextPC=        28
-Time=85000 rst=0 PC=        32 Instr=70000077 NextPC=        32
-Time=95000 rst=0 PC=        36 Instr=80000088 NextPC=        36
-Time=105000 rst=0 PC=        40 Instr=90000099 NextPC=        40
-Time=115000 rst=0 PC=        16 Instr=xxxxxxxx NextPC=        44
-Time=125000 rst=0 PC=        20 Instr=40000044 NextPC=        20
-Time=135000 rst=0 PC=        24 Instr=50000055 NextPC=        24
-Time=145000 rst=0 PC=        28 Instr=60000066 NextPC=        28
-Time=155000 rst=0 PC=        32 Instr=70000077 NextPC=        32
-Time=165000 rst=0 PC=        36 Instr=80000088 NextPC=        36
-Time=175000 rst=0 PC=        40 Instr=90000099 NextPC=        40
-```
-
-## Repository Organization
-```text
-.
-|--images
-     |--README 
-     |--Screenshot 2026-10-14 101855.png
-     |--Screenshot 2026-10-14 102027.png
-     |--Screenshot 2026-10-14 104036.png
-     |--Screenshot 2026-10-14 104327.png
-     |--Screenshot 2026-10-14 104640.png
-     |--Screenshot 2026-10-14 104823.png
-     |--Screenshot 2026-10-16 132746.png
-|--PC.v
-|--README
-|--fetch.v
-|--fetch_tb.v
-|--ifIdLatch.v
-|--ifIdLatch_tb.v
-|--incrementer.v
-|--incrementer_tb.v
-|--instrMem.v
-|--instrMem_tb.v
-|--mux.v
-|--mux_tb.v
-|--pc_tb.v
-```
-
-
-## Known Issues and Future Improvements
-- The Instruction Memory currently contains only 10 initialized instructions and uses a smaller memory array for simulation 
-- Unitialized or out-of-range memory addresses return unknown values
-- Future improvements could include loading additional instructions from an external memory initialization file
-- Additional test cases could be implemented to verify branch selection, PC overflow, and reset timing
-- The Instruction Fetch stage could be integrated with the remaining MIPS pipeline stages to create a complete processor
