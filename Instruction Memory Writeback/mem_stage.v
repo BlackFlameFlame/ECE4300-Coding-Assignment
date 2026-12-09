@@ -1,69 +1,89 @@
 `timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 11/11/2026 11:48:06 AM
+// Design Name: 
+// Module Name: mem_stage
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
 
-// Memory Stage
-// Connects the AND gate, Data Memory, and MEM/WB Latch
 
-module MEMORY(
-    input wire clk,                   // Clock signal
-    input wire [1:0] wb_ctlout,       // Write Back control signals
-    input wire branch,               // Branch control signal
-    input wire memread,              // Memory read enable
-    input wire memwrite,             // Memory write enable
-    input wire zero,                 // Zero flag from ALU
-    input wire [31:0] alu_result,    // ALU result / memory address
-    input wire [31:0] rdata2out,     // Data to write into memory
-    input wire [4:0] five_bit_muxout,// Destination register
-
-    output wire MEM_PCSrc,           // Branch decision
-    output wire MEM_WB_regwrite,     // Register write enable
-    output wire MEM_WB_memtoreg,     // Memory-to-register selection
-    output wire [31:0] read_data,    // Memory data from MEM/WB latch
-    output wire [31:0] mem_alu_result,// ALU result from MEM/WB latch
-    output wire [4:0] mem_write_reg  // Destination register
+module mem_stage(
+    input wire clk,
+    input wire [31:0] ALUResult,
+    input wire [31:0] WriteData,
+    input wire [4:0] WriteReg,
+    input wire [1:0] WBControl,
+    input wire MemWrite,
+    input wire MemRead,
+    input wire Branch,
+    input wire Zero,
+    
+    output wire [31:0] ReadData,
+    output wire [31:0] ALUResult_out,
+    output wire [4:0] WriteReg_out,
+    output wire [1:0] WBControl_out,
+    output wire PCSrc,
+    output wire [31:0] WB_WriteData // Output from the Writeback Mux in Fig. 2
 );
 
-    // Internal signal
-    wire [31:0] read_data_in;
+    wire [31:0] read_data_internal;
+    wire regwrite_internal;
+    wire memtoreg_internal;
 
-    // ----------------------------------------
-    // AND Gate
-    // Determines whether branch is taken
-    // ----------------------------------------
+    // Bundle the split WB wires back together so they match memoryTB's WBControl_out port
+    assign WBControl_out = {regwrite_internal, memtoreg_internal};
+
+    // 1. Branch AND Gate
     AND AND_4(
-        .membranch(branch),
-        .zero(zero),
-        .PCSrc(MEM_PCSrc)
+        .membranch(Branch),
+        .zero(Zero),
+        .PCSrc(PCSrc)
     );
 
-    // ----------------------------------------
-    // Data Memory
-    // Reads and writes memory locations
-    // ----------------------------------------
+    // 2. Data Memory
     data_memory data_memory4(
         .clk(clk),
-        .addr(alu_result),
-        .write_data(rdata2out),
-        .memwrite(memwrite),
-        .memread(memread),
-        .read_data(read_data_in)
+        .addr(ALUResult),
+        .write_data(WriteData),
+        .memwrite(MemWrite),
+        .memread(MemRead),
+        .read_data(read_data_internal)
     );
 
-    // ----------------------------------------
-    // MEM/WB Pipeline Latch
-    // Stores outputs on rising clock edge
-    // ----------------------------------------
+    // 3. MEM/WB Pipeline Latch
     mem_wb mem_wb4(
         .clk(clk),
-        .control_wb_in(wb_ctlout),
-        .read_data_in(read_data_in),
-        .alu_result_in(alu_result),
-        .write_reg_in(five_bit_muxout),
+        .control_wb_in(WBControl),
+        .read_data_in(read_data_internal),
+        .alu_result_in(ALUResult),
+        .write_reg_in(WriteReg),
+        
+        .regwrite(regwrite_internal),
+        .memtoreg(memtoreg_internal),
+        .read_data(ReadData),
+        .mem_alu_result(ALUResult_out),
+        .mem_write_reg(WriteReg_out)
+    );
 
-        .regwrite(MEM_WB_regwrite),
-        .memtoreg(MEM_WB_memtoreg),
-        .read_data(read_data),
-        .mem_alu_result(mem_alu_result),
-        .mem_write_reg(mem_write_reg)
+    // 4. Writeback Stage Multiplexer (Fig. 2 right side)
+    wb_mux wb_mux5(
+        .read_data(ReadData),
+        .mem_alu_result(ALUResult_out),
+        .memtoreg(memtoreg_internal),
+        .write_data(WB_WriteData)
     );
 
 endmodule
